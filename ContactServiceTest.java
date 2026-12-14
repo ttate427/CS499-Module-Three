@@ -1,3 +1,4 @@
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -45,19 +46,19 @@ class ContactServiceTest {
         assertThrows(IllegalArgumentException.class, () -> service.deleteContact("999"));
     }
 
-    // Test updating firstName
+    // Test updating first name
     @Test
     void testUpdateFirstName() {
         service.addContact(contact1);
-        service.updateFirstName("001", "Mike");
+        service.updateContact("001", "firstName", "Mike");
         assertEquals("Mike", service.getContact("001").getFirstName());
     }
 
-    // Test updating lastName
+    // Test updating last name
     @Test
     void testUpdateLastName() {
         service.addContact(contact1);
-        service.updateLastName("001", "Brown");
+        service.updateContact("001", "lastName", "Brown");
         assertEquals("Brown", service.getContact("001").getLastName());
     }
 
@@ -65,7 +66,7 @@ class ContactServiceTest {
     @Test
     void testUpdatePhone() {
         service.addContact(contact1);
-        service.updatePhone("001", "1112223333");
+        service.updateContact("001", "phone", "1112223333");
         assertEquals("1112223333", service.getContact("001").getPhone());
     }
 
@@ -73,16 +74,39 @@ class ContactServiceTest {
     @Test
     void testUpdateAddress() {
         service.addContact(contact1);
-        service.updateAddress("001", "789 Oak St");
+        service.updateContact("001", "address", "789 Oak St");
         assertEquals("789 Oak St", service.getContact("001").getAddress());
     }
 
     // Test updating a non-existent contact
     @Test
     void testUpdateNonExistentContact() {
-        assertThrows(IllegalArgumentException.class, () -> service.updateFirstName("999", "Mike"));
-        assertThrows(IllegalArgumentException.class, () -> service.updateLastName("999", "Brown"));
-        assertThrows(IllegalArgumentException.class, () -> service.updatePhone("999", "1112223333"));
-        assertThrows(IllegalArgumentException.class, () -> service.updateAddress("999", "789 Oak St"));
+        assertThrows(IllegalArgumentException.class,
+                () -> service.updateContact("999", "firstName", "Mike"));
+    }
+
+    // Test updating an invalid field
+    @Test
+    void testUpdateInvalidField() {
+        service.addContact(contact1);
+        assertThrows(IllegalArgumentException.class,
+                () -> service.updateContact("001", "email", "john@example.com"));
+    }
+
+    // Test updating with a null field
+    @Test
+    void testUpdateNullField() {
+        service.addContact(contact1);
+        assertThrows(IllegalArgumentException.class,
+                () -> service.updateContact("001", null, "Mike"));
+    }
+
+    // Test updating with an invalid value
+    @Test
+    void testUpdateInvalidValue() {
+        service.addContact(contact1);
+        assertThrows(IllegalArgumentException.class,
+                () -> service.updateContact("001", "phone", "123"));
+        assertEquals("1234567890", service.getContact("001").getPhone());
     }
 }

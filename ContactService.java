@@ -20,47 +20,41 @@ public class ContactService {
         contacts.remove(contactId);
     }
 
-    // Update first name
-    public void updateFirstName(String contactId, String firstName) {
+    // Update a contact field using one reusable method
+    public void updateContact(String contactId, String field, String newValue) {
         Contact contact = contacts.get(contactId);
-        if (contact != null) {
-            contact.setFirstName(firstName);
-        } else {
+
+        if (contact == null) {
             throw new IllegalArgumentException("Contact ID does not exist");
+        }
+
+        if (field == null) {
+            throw new IllegalArgumentException("Field cannot be null");
+        }
+
+        switch (field) {
+            case "firstName":
+                contact.setFirstName(newValue);
+                break;
+
+            case "lastName":
+                contact.setLastName(newValue);
+                break;
+
+            case "phone":
+                contact.setPhone(newValue);
+                break;
+
+            case "address":
+                contact.setAddress(newValue);
+                break;
+
+            default:
+                throw new IllegalArgumentException("Invalid contact field");
         }
     }
 
-    // Update last name
-    public void updateLastName(String contactId, String lastName) {
-        Contact contact = contacts.get(contactId);
-        if (contact != null) {
-            contact.setLastName(lastName);
-        } else {
-            throw new IllegalArgumentException("Contact ID does not exist");
-        }
-    }
-
-    // Update phone number
-    public void updatePhone(String contactId, String phone) {
-        Contact contact = contacts.get(contactId);
-        if (contact != null) {
-            contact.setPhone(phone);
-        } else {
-            throw new IllegalArgumentException("Contact ID does not exist");
-        }
-    }
-
-    // Update address
-    public void updateAddress(String contactId, String address) {
-        Contact contact = contacts.get(contactId);
-        if (contact != null) {
-            contact.setAddress(address);
-        } else {
-            throw new IllegalArgumentException("Contact ID does not exist");
-        }
-    }
-
-    // Optional: Get contact (useful for testing)
+    // Get contact by ID (useful for testing)
     public Contact getContact(String contactId) {
         return contacts.get(contactId);
     }
